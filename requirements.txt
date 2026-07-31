@@ -1,0 +1,22 @@
+# Core ML/AI Libraries
+torch>=2.0.0
+transformers>=4.35.0
+accelerate>=0.24.0
+bitsandbytes>=0.41.0
+sentencepiece>=0.1.99
+protobuf>=4.24.0
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+Pillow>=10.0.0
+
+# Visualization
+matplotlib>=3.7.0
+
+# Utilities
+tqdm>=4.66.0
+
+# Jupyter (for notebook usage)
+jupyter>=1.0.0
+ipykernel>=6.25.0

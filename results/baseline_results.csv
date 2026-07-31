@@ -1,0 +1,11 @@
+image_name,question,ground_truth,prediction,correct
+354.jpg,Is the image flooded?,yes,Yes,True
+106.jpg,Is the image flooded?,yes,Yes,True
+031.jpg,What environment is flooded?,urban,Rural,False
+422.jpg,How many buildings are flooded?,0,1,False
+188.jpg,How many buildings are in the image?,32,10,False
+142.jpg,Is there sky present?,no,Yes,False
+131.jpg,Is there sky present?,yes,Yes,True
+115.jpg,How many buildings are in the image?,62,10,False
+422.jpg,Is the image flooded?,yes,Yes,True
+106.jpg,What environment is flooded?,rural,Rural,True
