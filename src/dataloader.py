@@ -5,6 +5,7 @@ FloodVQA DataLoader for AIFloodSense dataset.
 import pandas as pd
 from pathlib import Path
 from typing import List, Dict
+from collections import Counter
 
 
 class FloodVQADataLoader:
@@ -17,6 +18,15 @@ class FloodVQADataLoader:
         "Is the image flooded?",
         "How many buildings are flooded?"
     ]
+    
+    # Question type classification for prompt routing
+    QUESTION_TYPES = {
+        "How many buildings are in the image?": "count",
+        "What environment is flooded?": "environment",
+        "Is there sky present?": "yesno",
+        "Is the image flooded?": "yesno",
+        "How many buildings are flooded?": "count"
+    }
     
     def __init__(self, data_dir: str, split: str = "train"):
         """
@@ -46,13 +56,14 @@ class FloodVQADataLoader:
     
     def load_vqa_samples(self) -> List[Dict[str, str]]:
         """
-        Load all VQA samples as list of dicts.
+        Load all VQA samples as list of dicts with question type.
         
         Returns:
             List of sample dictionaries with keys:
                 - image_path: Full path to image
                 - image_name: Image filename
                 - question: Question text
+                - question_type: Type of question (count, yesno, environment)
                 - answer: Ground truth answer
         """
         samples = []
@@ -67,7 +78,26 @@ class FloodVQADataLoader:
                     "image_path": str(img_path),
                     "image_name": img_name,
                     "question": question,
+                    "question_type": self.QUESTION_TYPES[question],
                     "answer": answer
                 })
         
         return samples
+    
+    def print_stats(self, samples: List[Dict]) -> None:
+        """Print dataset statistics and answer distributions."""
+        print(f"\n{'='*55}")
+        print(f"DATASET STATISTICS — {self.split.upper()} SPLIT")
+        print(f"{'='*55}")
+        print(f"Total images   : {len(self.df)}")
+        print(f"Total Q&A pairs: {len(samples)}")
+        print(f"Questions/image: {len(self.QUESTION_COLS)}")
+        
+        print(f"\nAnswer distributions:")
+        for q in self.QUESTION_COLS:
+            q_samples = [s for s in samples if s['question'] == q]
+            answers = [s['answer'] for s in q_samples]
+            dist = Counter(answers).most_common(5)
+            print(f"\n  {q}")
+            for val, count in dist:
+                print(f"    '{val}': {count}")

@@ -5,6 +5,7 @@ Evaluation utilities for flood VQA model.
 import random
 from typing import List, Dict, Tuple
 from tqdm import tqdm
+from .postprocess import postprocess_answer, is_correct
 
 
 class VQAEvaluator:
@@ -24,6 +25,7 @@ class VQAEvaluator:
         samples: List[Dict[str, str]],
         num_samples: int = None,
         random_seed: int = 42,
+        lenient: bool = False,
         verbose: bool = True
     ) -> Tuple[List[Dict], float]:
         """
@@ -33,6 +35,7 @@ class VQAEvaluator:
             samples: List of sample dictionaries from dataloader
             num_samples: Number of samples to evaluate (None = all)
             random_seed: Random seed for sampling
+            lenient: Use lenient scoring (±1 for counts)
             verbose: Whether to print results
             
         Returns:
@@ -57,26 +60,31 @@ class VQAEvaluator:
         for sample in tqdm(eval_samples, desc="Evaluating", disable=not verbose):
             image_name = sample["image_name"]
             question = sample["question"]
+            question_type = sample.get("question_type", "")
             ground_truth = sample["answer"]
             
-            # Get prediction
-            prediction = self.model.answer_question(
+            # Get raw prediction
+            raw_prediction = self.model.answer_question(
                 sample["image_path"], 
                 question,
-                improved_prompting=True
+                question_type=question_type
             )
             
-            # Check exact match (case-insensitive)
-            is_correct = prediction.lower().strip() == ground_truth.lower().strip()
-            if is_correct:
+            # Postprocess answer
+            prediction = postprocess_answer(raw_prediction, question_type)
+            
+            # Check correctness
+            correct_flag = is_correct(prediction, ground_truth, question_type, lenient=lenient)
+            if correct_flag:
                 correct += 1
             
             results.append({
                 "image_name": image_name,
                 "question": question,
+                "question_type": question_type,
                 "ground_truth": ground_truth,
                 "prediction": prediction,
-                "correct": is_correct
+                "correct": correct_flag
             })
             
             # Print result
@@ -84,7 +92,7 @@ class VQAEvaluator:
                 q_short = question[:32] + "..." if len(question) > 35 else question
                 gt_short = ground_truth[:17] + "..." if len(ground_truth) > 20 else ground_truth
                 pred_short = prediction[:17] + "..." if len(prediction) > 20 else prediction
-                match_symbol = "✓" if is_correct else "✗"
+                match_symbol = "✓" if correct_flag else "✗"
                 
                 print(f"{image_name:<20} {q_short:<35} {gt_short:<20} {pred_short:<20} {match_symbol}")
         
@@ -92,8 +100,9 @@ class VQAEvaluator:
         accuracy = (correct / len(eval_samples)) * 100
         
         if verbose:
+            mode = "Lenient" if lenient else "Strict"
             print(f"\n{'='*100}")
-            print(f"Exact Match Accuracy: {correct}/{len(eval_samples)} = {accuracy:.2f}%")
+            print(f"{mode} Accuracy: {correct}/{len(eval_samples)} = {accuracy:.2f}%")
             print(f"{'='*100}")
         
         return results, accuracy

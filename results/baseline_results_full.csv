@@ -1,0 +1,216 @@
+image_name,question,question_type,ground_truth,prediction,strict_correct,lenient_correct
+014.jpg,How many buildings are in the image?,count,37,10,False,False
+014.jpg,What environment is flooded?,environment,rural,rural,True,True
+014.jpg,Is there sky present?,yesno,no,yes,False,False
+014.jpg,Is the image flooded?,yesno,yes,yes,True,True
+014.jpg,How many buildings are flooded?,count,19,1,False,False
+031.jpg,How many buildings are in the image?,count,14,10,False,False
+031.jpg,What environment is flooded?,environment,urban,rural,False,False
+031.jpg,Is there sky present?,yesno,no,yes,False,False
+031.jpg,Is the image flooded?,yesno,yes,yes,True,True
+031.jpg,How many buildings are flooded?,count,14,10,False,False
+033.jpg,How many buildings are in the image?,count,0,error,False,False
+033.jpg,What environment is flooded?,environment,rural,error,False,False
+033.jpg,Is there sky present?,yesno,no,error,False,False
+033.jpg,Is the image flooded?,yesno,yes,error,False,False
+033.jpg,How many buildings are flooded?,count,0,error,False,False
+036.jpg,How many buildings are in the image?,count,21,10,False,False
+036.jpg,What environment is flooded?,environment,rural,rural,True,True
+036.jpg,Is there sky present?,yesno,yes,yes,True,True
+036.jpg,Is the image flooded?,yesno,yes,yes,True,True
+036.jpg,How many buildings are flooded?,count,3,1,False,False
+052.jpg,How many buildings are in the image?,count,21,10,False,False
+052.jpg,What environment is flooded?,environment,rural,rural,True,True
+052.jpg,Is there sky present?,yesno,no,yes,False,False
+052.jpg,Is the image flooded?,yesno,yes,yes,True,True
+052.jpg,How many buildings are flooded?,count,17,1,False,False
+106.jpg,How many buildings are in the image?,count,12,1,False,False
+106.jpg,What environment is flooded?,environment,rural,rural,True,True
+106.jpg,Is there sky present?,yesno,no,yes,False,False
+106.jpg,Is the image flooded?,yesno,yes,yes,True,True
+106.jpg,How many buildings are flooded?,count,12,1,False,False
+114.jpg,How many buildings are in the image?,count,49,12,False,False
+114.jpg,What environment is flooded?,environment,urban,urban,True,True
+114.jpg,Is there sky present?,yesno,no,yes,False,False
+114.jpg,Is the image flooded?,yesno,yes,yes,True,True
+114.jpg,How many buildings are flooded?,count,49,10,False,False
+115.jpg,How many buildings are in the image?,count,62,20,False,False
+115.jpg,What environment is flooded?,environment,urban,urban,True,True
+115.jpg,Is there sky present?,yesno,no,yes,False,False
+115.jpg,Is the image flooded?,yesno,yes,yes,True,True
+115.jpg,How many buildings are flooded?,count,62,10,False,False
+117.jpg,How many buildings are in the image?,count,22,12,False,False
+117.jpg,What environment is flooded?,environment,rural,urban,False,False
+117.jpg,Is there sky present?,yesno,no,yes,False,False
+117.jpg,Is the image flooded?,yesno,yes,yes,True,True
+117.jpg,How many buildings are flooded?,count,22,10,False,False
+118.jpg,How many buildings are in the image?,count,12,12,True,True
+118.jpg,What environment is flooded?,environment,rural,urban,False,False
+118.jpg,Is there sky present?,yesno,no,yes,False,False
+118.jpg,Is the image flooded?,yesno,yes,yes,True,True
+118.jpg,How many buildings are flooded?,count,12,1,False,False
+126.jpg,How many buildings are in the image?,count,14,10,False,False
+126.jpg,What environment is flooded?,environment,urban,urban,True,True
+126.jpg,Is there sky present?,yesno,no,yes,False,False
+126.jpg,Is the image flooded?,yesno,yes,yes,True,True
+126.jpg,How many buildings are flooded?,count,14,1,False,False
+131.jpg,How many buildings are in the image?,count,44,10,False,False
+131.jpg,What environment is flooded?,environment,urban,rural,False,False
+131.jpg,Is there sky present?,yesno,yes,yes,True,True
+131.jpg,Is the image flooded?,yesno,yes,yes,True,True
+131.jpg,How many buildings are flooded?,count,44,10,False,False
+142.jpg,How many buildings are in the image?,count,71,10,False,False
+142.jpg,What environment is flooded?,environment,urban,rural,False,False
+142.jpg,Is there sky present?,yesno,no,yes,False,False
+142.jpg,Is the image flooded?,yesno,yes,yes,True,True
+142.jpg,How many buildings are flooded?,count,69,10,False,False
+159.jpg,How many buildings are in the image?,count,26,15,False,False
+159.jpg,What environment is flooded?,environment,urban,urban,True,True
+159.jpg,Is there sky present?,yesno,no,yes,False,False
+159.jpg,Is the image flooded?,yesno,yes,yes,True,True
+159.jpg,How many buildings are flooded?,count,26,10,False,False
+188.jpg,How many buildings are in the image?,count,32,12,False,False
+188.jpg,What environment is flooded?,environment,urban,rural,False,False
+188.jpg,Is there sky present?,yesno,no,yes,False,False
+188.jpg,Is the image flooded?,yesno,yes,yes,True,True
+188.jpg,How many buildings are flooded?,count,23,10,False,False
+195.jpg,How many buildings are in the image?,count,3,1,False,False
+195.jpg,What environment is flooded?,environment,rural,rural,True,True
+195.jpg,Is there sky present?,yesno,yes,yes,True,True
+195.jpg,Is the image flooded?,yesno,yes,yes,True,True
+195.jpg,How many buildings are flooded?,count,2,1,False,True
+198.jpg,How many buildings are in the image?,count,8,1,False,False
+198.jpg,What environment is flooded?,environment,rural,rural,True,True
+198.jpg,Is there sky present?,yesno,no,no,True,True
+198.jpg,Is the image flooded?,yesno,yes,yes,True,True
+198.jpg,How many buildings are flooded?,count,7,1,False,False
+211.jpg,How many buildings are in the image?,count,7,10,False,False
+211.jpg,What environment is flooded?,environment,rural,urban,False,False
+211.jpg,Is there sky present?,yesno,no,yes,False,False
+211.jpg,Is the image flooded?,yesno,yes,yes,True,True
+211.jpg,How many buildings are flooded?,count,0,1,False,True
+218.jpg,How many buildings are in the image?,count,34,15,False,False
+218.jpg,What environment is flooded?,environment,urban,urban,True,True
+218.jpg,Is there sky present?,yesno,no,yes,False,False
+218.jpg,Is the image flooded?,yesno,yes,yes,True,True
+218.jpg,How many buildings are flooded?,count,34,10,False,False
+220.jpg,How many buildings are in the image?,count,0,0,True,True
+220.jpg,What environment is flooded?,environment,urban,rural,False,False
+220.jpg,Is there sky present?,yesno,no,no,True,True
+220.jpg,Is the image flooded?,yesno,yes,yes,True,True
+220.jpg,How many buildings are flooded?,count,0,0,True,True
+223.jpg,How many buildings are in the image?,count,0,0,True,True
+223.jpg,What environment is flooded?,environment,urban,rural,False,False
+223.jpg,Is there sky present?,yesno,yes,yes,True,True
+223.jpg,Is the image flooded?,yesno,yes,yes,True,True
+223.jpg,How many buildings are flooded?,count,0,0,True,True
+227.jpg,How many buildings are in the image?,count,24,12,False,False
+227.jpg,What environment is flooded?,environment,urban,urban,True,True
+227.jpg,Is there sky present?,yesno,no,yes,False,False
+227.jpg,Is the image flooded?,yesno,yes,yes,True,True
+227.jpg,How many buildings are flooded?,count,24,10,False,False
+230.jpg,How many buildings are in the image?,count,3,3,True,True
+230.jpg,What environment is flooded?,environment,rural,rural,True,True
+230.jpg,Is there sky present?,yesno,no,yes,False,False
+230.jpg,Is the image flooded?,yesno,yes,yes,True,True
+230.jpg,How many buildings are flooded?,count,3,1,False,False
+236.jpg,How many buildings are in the image?,count,0,0,True,True
+236.jpg,What environment is flooded?,environment,rural,rural,True,True
+236.jpg,Is there sky present?,yesno,no,no,True,True
+236.jpg,Is the image flooded?,yesno,yes,yes,True,True
+236.jpg,How many buildings are flooded?,count,0,1,False,True
+261.jpg,How many buildings are in the image?,count,0,0,True,True
+261.jpg,What environment is flooded?,environment,rural,rural,True,True
+261.jpg,Is there sky present?,yesno,yes,yes,True,True
+261.jpg,Is the image flooded?,yesno,yes,yes,True,True
+261.jpg,How many buildings are flooded?,count,0,0,True,True
+265.jpg,How many buildings are in the image?,count,0,1,False,True
+265.jpg,What environment is flooded?,environment,rural,rural,True,True
+265.jpg,Is there sky present?,yesno,yes,yes,True,True
+265.jpg,Is the image flooded?,yesno,yes,yes,True,True
+265.jpg,How many buildings are flooded?,count,0,1,False,True
+271.jpg,How many buildings are in the image?,count,33,12,False,False
+271.jpg,What environment is flooded?,environment,urban,urban,True,True
+271.jpg,Is there sky present?,yesno,no,yes,False,False
+271.jpg,Is the image flooded?,yesno,yes,yes,True,True
+271.jpg,How many buildings are flooded?,count,33,10,False,False
+277.jpg,How many buildings are in the image?,count,0,error,False,False
+277.jpg,What environment is flooded?,environment,rural,error,False,False
+277.jpg,Is there sky present?,yesno,no,error,False,False
+277.jpg,Is the image flooded?,yesno,yes,error,False,False
+277.jpg,How many buildings are flooded?,count,0,error,False,False
+278.jpg,How many buildings are in the image?,count,3,error,False,False
+278.jpg,What environment is flooded?,environment,rural,error,False,False
+278.jpg,Is there sky present?,yesno,no,error,False,False
+278.jpg,Is the image flooded?,yesno,yes,error,False,False
+278.jpg,How many buildings are flooded?,count,0,error,False,False
+296.jpg,How many buildings are in the image?,count,14,1,False,False
+296.jpg,What environment is flooded?,environment,urban,urban,True,True
+296.jpg,Is there sky present?,yesno,no,yes,False,False
+296.jpg,Is the image flooded?,yesno,yes,yes,True,True
+296.jpg,How many buildings are flooded?,count,8,1,False,False
+321.jpg,How many buildings are in the image?,count,59,12,False,False
+321.jpg,What environment is flooded?,environment,urban,urban,True,True
+321.jpg,Is there sky present?,yesno,no,yes,False,False
+321.jpg,Is the image flooded?,yesno,yes,yes,True,True
+321.jpg,How many buildings are flooded?,count,48,10,False,False
+329.jpg,How many buildings are in the image?,count,5,1,False,False
+329.jpg,What environment is flooded?,environment,urban,rural,False,False
+329.jpg,Is there sky present?,yesno,yes,yes,True,True
+329.jpg,Is the image flooded?,yesno,yes,yes,True,True
+329.jpg,How many buildings are flooded?,count,4,1,False,False
+354.jpg,How many buildings are in the image?,count,18,10,False,False
+354.jpg,What environment is flooded?,environment,rural,rural,True,True
+354.jpg,Is there sky present?,yesno,no,yes,False,False
+354.jpg,Is the image flooded?,yesno,yes,yes,True,True
+354.jpg,How many buildings are flooded?,count,12,1,False,False
+381.jpg,How many buildings are in the image?,count,3,1,False,False
+381.jpg,What environment is flooded?,environment,rural,rural,True,True
+381.jpg,Is there sky present?,yesno,no,yes,False,False
+381.jpg,Is the image flooded?,yesno,yes,yes,True,True
+381.jpg,How many buildings are flooded?,count,3,1,False,False
+411.jpg,How many buildings are in the image?,count,15,error,False,False
+411.jpg,What environment is flooded?,environment,rural,error,False,False
+411.jpg,Is there sky present?,yesno,no,error,False,False
+411.jpg,Is the image flooded?,yesno,yes,error,False,False
+411.jpg,How many buildings are flooded?,count,15,error,False,False
+412.jpg,How many buildings are in the image?,count,0,error,False,False
+412.jpg,What environment is flooded?,environment,rural,error,False,False
+412.jpg,Is there sky present?,yesno,yes,error,False,False
+412.jpg,Is the image flooded?,yesno,yes,error,False,False
+412.jpg,How many buildings are flooded?,count,0,error,False,False
+410.jpg,How many buildings are in the image?,count,18,10,False,False
+410.jpg,What environment is flooded?,environment,rural,rural,True,True
+410.jpg,Is there sky present?,yesno,yes,yes,True,True
+410.jpg,Is the image flooded?,yesno,yes,yes,True,True
+410.jpg,How many buildings are flooded?,count,18,10,False,False
+422.jpg,How many buildings are in the image?,count,0,1,False,True
+422.jpg,What environment is flooded?,environment,urban,rural,False,False
+422.jpg,Is there sky present?,yesno,no,yes,False,False
+422.jpg,Is the image flooded?,yesno,yes,yes,True,True
+422.jpg,How many buildings are flooded?,count,0,1,False,True
+424.jpg,How many buildings are in the image?,count,5,1,False,False
+424.jpg,What environment is flooded?,environment,rural,rural,True,True
+424.jpg,Is there sky present?,yesno,no,yes,False,False
+424.jpg,Is the image flooded?,yesno,yes,yes,True,True
+424.jpg,How many buildings are flooded?,count,5,1,False,False
+425.jpg,How many buildings are in the image?,count,0,0,True,True
+425.jpg,What environment is flooded?,environment,rural,rural,True,True
+425.jpg,Is there sky present?,yesno,yes,yes,True,True
+425.jpg,Is the image flooded?,yesno,yes,yes,True,True
+425.jpg,How many buildings are flooded?,count,0,0,True,True
+433.jpg,How many buildings are in the image?,count,0,1,False,True
+433.jpg,What environment is flooded?,environment,rural,rural,True,True
+433.jpg,Is there sky present?,yesno,yes,yes,True,True
+433.jpg,Is the image flooded?,yesno,yes,yes,True,True
+433.jpg,How many buildings are flooded?,count,0,1,False,True
+434.jpg,How many buildings are in the image?,count,15,10,False,False
+434.jpg,What environment is flooded?,environment,urban,rural,False,False
+434.jpg,Is there sky present?,yesno,yes,yes,True,True
+434.jpg,Is the image flooded?,yesno,yes,yes,True,True
+434.jpg,How many buildings are flooded?,count,2,1,False,True
+435.jpg,How many buildings are in the image?,count,0,0,True,True
+435.jpg,What environment is flooded?,environment,rural,rural,True,True
+435.jpg,Is there sky present?,yesno,yes,yes,True,True
+435.jpg,Is the image flooded?,yesno,yes,yes,True,True
+435.jpg,How many buildings are flooded?,count,0,0,True,True

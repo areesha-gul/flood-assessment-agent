@@ -48,8 +48,8 @@ class FloodVQAModel:
         self, 
         image_path: str, 
         question: str,
-        improved_prompting: bool = True,
-        max_tokens: int = 20
+        question_type: str = None,
+        max_tokens: int = 30
     ) -> str:
         """
         Answer a question about an image.
@@ -57,7 +57,7 @@ class FloodVQAModel:
         Args:
             image_path: Path to the image file
             question: Question to answer
-            improved_prompting: Use task-specific prompting for better accuracy
+            question_type: Type of question (count, yesno, environment) for prompt routing
             max_tokens: Maximum number of tokens to generate
             
         Returns:
@@ -65,9 +65,9 @@ class FloodVQAModel:
         """
         image = Image.open(image_path).convert("RGB")
         
-        # Create prompt based on question type
-        if improved_prompting:
-            prompt = self._create_improved_prompt(question)
+        # Create question-type-aware prompt
+        if question_type:
+            prompt = self._build_prompt(question, question_type)
         else:
             prompt = f"USER: <image>\n{question}\nASSISTANT:"
         
@@ -86,33 +86,45 @@ class FloodVQAModel:
                 do_sample=False
             )
         
-        # Decode and clean answer
+        # Decode answer
         answer = self.processor.decode(output[0], skip_special_tokens=True)
         answer = answer.split("ASSISTANT:")[-1].strip()
         
-        # Clean up answer if using improved prompting
-        if improved_prompting:
-            answer = answer.split()[0].rstrip('.,!?#')
-        
         return answer
     
-    def _create_improved_prompt(self, question: str) -> str:
+    def _build_prompt(self, question: str, question_type: str) -> str:
         """
-        Create task-specific prompt for better accuracy.
+        Build a question-type-aware prompt for LLaVA.
+        Constraining the output format improves accuracy.
         
         Args:
-            question: Original question
+            question: The question text
+            question_type: Type of question (count, yesno, environment)
             
         Returns:
-            Improved prompt string
+            Formatted prompt string
         """
-        question_lower = question.lower()
-        
-        if "how many" in question_lower:
-            return f"USER: <image>\n{question} Answer with just a number.\nASSISTANT:"
-        elif "is there" in question_lower or "is the" in question_lower:
-            return f"USER: <image>\n{question} Answer with just yes or no.\nASSISTANT:"
-        elif "what environment" in question_lower:
-            return f"USER: <image>\n{question} Answer with one word: urban or rural.\nASSISTANT:"
+        if question_type == "count":
+            return (
+                f"USER: <image>\n"
+                f"Look carefully at every part of this aerial flood image. "
+                f"{question} "
+                f"Count each one individually. Reply with ONLY a single integer number, nothing else.\n"
+                f"ASSISTANT:"
+            )
+        elif question_type == "yesno":
+            return (
+                f"USER: <image>\n"
+                f"{question} "
+                f"Reply with ONLY 'yes' or 'no', nothing else.\n"
+                f"ASSISTANT:"
+            )
+        elif question_type == "environment":
+            return (
+                f"USER: <image>\n"
+                f"{question} "
+                f"Reply with ONLY one word: 'urban' or 'rural', nothing else.\n"
+                f"ASSISTANT:"
+            )
         else:
-            return f"USER: <image>\n{question} Answer concisely.\nASSISTANT:"
+            return f"USER: <image>\n{question}\nASSISTANT:"

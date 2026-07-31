@@ -1,0 +1,28 @@
+Flood VQA Baseline Evaluation Results
+=======================================================
+
+Model: LLaVA-1.5-7B (4-bit quantized)
+Dataset: AIFloodSense VQA test split
+Total samples: 215
+Test images: 43
+
+Overall Strict Accuracy : 42.79%
+Overall Lenient Accuracy: 47.44%
+
+Per-Question Accuracy:
+-------------------------------------------------------
+How many buildings are in the image?
+  Strict: 18.6% | Lenient: 25.6%
+
+What environment is flooded?
+  Strict: 60.5% | Lenient: 60.5%
+
+Is there sky present?
+  Strict: 34.9% | Lenient: 34.9%
+
+Is the image flooded?
+  Strict: 88.4% | Lenient: 88.4%
+
+How many buildings are flooded?
+  Strict: 11.6% | Lenient: 27.9%
+
